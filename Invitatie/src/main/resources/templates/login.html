@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Admin</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google font opțional -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f7e9e3, #f3f3f3);
+            font-family: 'Poppins', system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 26px 24px 30px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-wrapper h1 {
+            margin-bottom: 8px;
+            font-size: 1.6rem;
+        }
+
+        .login-subtitle {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 0.95rem;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #c7a27a;
+            box-shadow: 0 0 0 3px rgba(199, 162, 122, 0.25);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 999px;
+            background: #000;
+            color: #fff;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        button:hover {
+            background: #222;
+            transform: translateY(-1px);
+        }
+
+        .message-error {
+            margin-top: 12px;
+            color: #c0392b;
+            font-size: 0.9rem;
+        }
+
+        .message-info {
+            margin-top: 12px;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #555;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 420px) {
+            .login-wrapper {
+                padding: 22px 16px 26px;
+            }
+
+            .login-wrapper h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    <h1>Login Admin</h1>
+    <div class="login-subtitle">Acces restricționat</div>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Introduceți userul" required />
+        </div>
+
+        <div class="form-group">
+            <label>Parolă</label>
+            <input type="password" name="password" placeholder="Introduceți parola" required />
+        </div>
+
+        <button type="submit">Autentificare</button>
+
+        <div th:if="${param.error}" class="message-error">
+            User sau parolă greșită.
+        </div>
+
+        <div th:if="${param.logout}" class="message-info">
+            Ai fost delogat.
+        </div>
+    </form>
+
+    <a th:href="@{/}" class="back-link">← Înapoi la invitație</a>
+</div>
+
+</body>
+</html>

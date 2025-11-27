@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Invitație Nuntă - Andrei &amp; Ana-Maria</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Fonturi asemănătoare cu site-ul de referință -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/invite.css}">
+</head>
+<body>
+
+<div class="page">
+  <div class="invite-card">
+
+    <!-- Mesaj succes după redirect -->
+    <div th:if="${param.success}" class="success-message">
+      Mulțumim, prezența a fost înregistrată!
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-names">
+        <span>Andrei</span> &amp; <span>Ana-Maria</span>
+      </div>
+      <p class="header-subtitle">
+        Noi doi am spus „DA”, iar fericirea e mai frumoasă atunci când o împărtășești.
+      </p>
+    </header>
+
+    <!-- Poza cu voi doi -->
+    <div class="hero-image">
+      <img th:src="@{/images/inele.jpg}" alt="Andrei și Ana-Maria">
+    </div>
+
+    <main class="content">
+      <p class="intro-text">
+        Ne-ați tot întrebat: „Când nunta?; Nunta, când?” Și iată că a venit momentul să vă dăm un răspuns:
+      </p>
+
+      <div class="date-badge-wrapper">
+        <div class="date-badge">
+          <span>Data nunții</span>
+          <span class="date-badge__dot"></span>
+          <span>Sâmbătă</span>
+        </div>
+      </div>
+
+      <div class="date-highlight">
+        23.05.2026
+      </div>
+
+      <!-- Alături de -->
+      <section class="section">
+        <h2 class="section-title">Alături de:</h2>
+
+        <div class="section">
+          <h3 class="subheading">Nașii – Răzvan &amp; Antonia</h3>
+          <p>
+            Ghizi ai inimilor noastre și parteneri de râs și voie bună. Răzvan și Antonia ne-au ajutat să spunem „DA”
+            cu zâmbetul pe buze!
+          </p>
+          <div class="image-block">
+            <img th:src="@{/images/nasi.jpg}" alt="Nașii Răzvan și Antonia">
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 class="subheading">Părinții – Gheorghe &amp; Natalia și Tudor &amp; Mariana</h3>
+          <p>
+            Întotdeauna alături de noi, cu sfaturi, îmbrățișări și zâmbete, ne-au iubit necondiționat și ne-au pregătit
+            pentru fiecare pas al vieții. Ne simțim norocoși să îi avem aproape în această zi specială, pentru că fără ei
+            povestea noastră nu ar fi completă. 🤍
+          </p>
+          <div class="image-block">
+            <img th:src="@{/images/semeika1.jpg}" alt="Părinții">
+          </div>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- Detalii eveniment -->
+      <section class="section event-details">
+        <h2 class="section-title">Detaliile Evenimentului</h2>
+
+        <p><strong>Când:</strong> 23.05.2026, ora 18:00</p>
+        <p>
+          <strong>Unde:</strong> Orașul Cantemir, Satul Cociulia
+        </p>
+        <p>
+          Restaurant „La MONU”
+        </p>
+      </section>
+
+      <!-- Cadouri / Concept -->
+      <section class="section">
+        <h2 class="section-title">Cum?</h2>
+        <p>
+          În loc de buchetul tradițional, ne dorim să păstrăm amintiri pentru mulți ani înainte.
+        </p>
+        <p>
+          Dacă vreți să ne surprindeți cu ceva memorabil, ne bucurăm de lucruri care aduc emoții pozitive și multă voie
+          bună: jocuri de masă, o carte sau un bilet de loterie care ne va aduce noroc.
+        </p>
+        <p>
+          Fiecare gest vine cu emoție, așa că alegeți ce vă inspiră.
+        </p>
+      </section>
+
+      <!-- Dress code -->
+      <section class="section">
+        <div class="pill-label">Dress code</div>
+        <h2 class="section-title">Paleta serii</h2>
+        <p>
+          Dacă nu ați ales încă ținuta perfectă, vă puteți inspira din paleta noastră de culori pentru a fi în armonie cu
+          atmosfera serii.
+        </p>
+        <p>
+          Nu e o regulă, e o sugestie pentru cei ce vor să se joace cu stilul.
+        </p>
+        <p>
+          Iar cei care deja v-ați pregătit outfit-ul pentru ziua cea mare, abia așteptăm să vă vedem strălucind în ea!
+        </p>
+
+        <div class="image-block">
+          <img th:src="@{/images/paleta.png}" alt="Paleta de culori pentru ținute">
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <!-- FORMULAR CONFIRMARE -->
+      <section class="section rsvp-section">
+        <h2 class="section-title">Mulțumim pentru confirmare</h2>
+
+        <div class="rsvp-card">
+          <h3 class="rsvp-title">Completează formularul de prezență</h3>
+          <p class="rsvp-subtitle">
+            Răspunsul tău ne ajută să organizăm totul cât mai bine. Ne poți scrie și melodia ta preferată pentru petrecere. 🎶
+          </p>
+
+          <form th:action="@{/rsvp}" th:object="${guest}" method="post">
+            <div class="form-grid form-grid--two">
+              <div class="form-group">
+                <label for="firstName">Prenume *</label>
+                <input type="text" id="firstName" th:field="*{firstName}" required>
+              </div>
+
+              <div class="form-group">
+                <label for="lastName">Nume *</label>
+                <input type="text" id="lastName" th:field="*{lastName}" required>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 12px;">
+              <label><strong>Alege o opțiune de participare:</strong></label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" th:field="*{attendanceStatus}" value="NU_VIN">
+                  <span>Nu pot veni 😢</span>
+                </label>
+
+                <label class="radio-option">
+                  <input type="radio" th:field="*{attendanceStatus}" value="SINGUR">
+                  <span>Vin singur/ă</span>
+                </label>
+
+                <label class="radio-option">
+                  <input type="radio" th:field="*{attendanceStatus}" value="DOI_ADULTI">
+                  <span>Venim doi adulți</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Partener: apare doar dacă e selectat DOI_ADULTI -->
+            <div id="partnerSection" style="display:none;">
+              <h3>Detalii partener</h3>
+
+              <div class="form-grid form-grid--two">
+                <div class="form-group">
+                  <label for="partnerFirstName">Prenume partener</label>
+                  <input type="text" id="partnerFirstName" th:field="*{partnerFirstName}">
+                </div>
+
+                <div class="form-group">
+                  <label for="partnerLastName">Nume partener</label>
+                  <input type="text" id="partnerLastName" th:field="*{partnerLastName}">
+                </div>
+              </div>
+            </div>
+
+            <!-- Copii -->
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="childrenCount">
+                Dacă veniți cu copiii, vă rugăm să specificați numărul de copii:
+              </label>
+              <input type="number" id="childrenCount" min="0" th:field="*{childrenCount}" placeholder="Număr copii">
+            </div>
+
+            <!-- Melodie preferată -->
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="favoriteSong">Scrie un cântec preferat pe care ți-ar plăcea să-l auzi la petrecere:</label>
+              <input type="text" id="favoriteSong" th:field="*{favoriteSong}" placeholder="Titlu melodie / artist">
+            </div>
+
+            <div class="submit-wrapper">
+              <button type="submit" class="btn-primary">
+                <span>Confirmă prezența</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="contact-note">
+        <p>
+          Dacă veți alături de noi,<br>
+          vă rugăm să ne dați de veste până la <strong>1 aprilie 2026</strong> —<br>
+          ca să știm câte zâmbete și îmbrățișări pregătim pentru petrecerea noastră! ✨
+        </p>
+
+        <div class="contact-details">
+          <p><strong>Pentru orice întrebare sau curiozitate:</strong></p>
+          <p>Ana-Maria: <a href="tel:+40738125616">+40 738 125 616</a></p>
+          <p>Andrei: <a href="tel:+40728650845">+40 728 650 845</a></p>
+          <p>Natalia: <a href="tel:+37368718735">+373 687 18 735</a></p>
+          <p>Mariana: <a href="tel:+37378762213">+373 787 62 213</a></p>
+        </div>
+
+        <p class="final-message">
+          Abia așteptăm să sărbătorim împreună! 🤍
+        </p>
+      </div>
+
+      <!-- Final -->
+      <section class="section">
+        <p class="footer-quote">„Povestea noastră continuă”</p>
+        <div class="footer-image">
+          <img th:src="@{/images/ciuvasi.jpg}" alt="Inele de logodnă">
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Script pentru afișarea câmpurilor de partener -->
+<script th:inline="javascript">
+  /*<![CDATA[*/
+  function togglePartnerSection() {
+      var checked = document.querySelector('input[name="attendanceStatus"]:checked');
+      var section = document.getElementById('partnerSection');
+      if (!section) return;
+
+      if (checked && checked.value === 'DOI_ADULTI') {
+          section.style.display = 'block';
+      } else {
+          section.style.display = 'none';
+      }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+      var radios = document.querySelectorAll('input[name="attendanceStatus"]');
+      radios.forEach(function (r) {
+          r.addEventListener('change', togglePartnerSection);
+      });
+
+      togglePartnerSection();
+  });
+  /*]]>*/
+</script>
+
+</body>
+</html>
