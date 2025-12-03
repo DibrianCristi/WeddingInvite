@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface GuestRepository extends JpaRepository<Guest, Long> {
 
-    // Total copii DOAR pentru cei care vin (SINGUR sau DOI_ADULTI)
     @Query("""
            SELECT COALESCE(SUM(
                CASE 
@@ -20,7 +19,6 @@ public interface GuestRepository extends JpaRepository<Guest, Long> {
            """)
     long getTotalChildren();
 
-    // Total persoane (adulți + copii) DOAR pentru cei care vin
     @Query("""
            SELECT COALESCE(SUM(
                CASE

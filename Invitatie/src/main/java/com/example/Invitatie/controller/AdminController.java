@@ -24,7 +24,6 @@ public class AdminController {
 
     @GetMapping("/admin")
     public String listGuests(Model model) {
-        // sortare direct din DB: după lastName, apoi firstName, case-insensitive
         List<Guest> guests = guestRepository.findAll(
                 Sort.by(
                         Sort.Order.by("lastName").ignoreCase(),
@@ -41,13 +40,13 @@ public class AdminController {
         model.addAttribute("totalChildren", totalChildren);
         model.addAttribute("totalPeople", totalPeople);
 
-        return "admin-dashboard"; // numele șablonului HTML
+        return "admin-dashboard";
     }
 
-    @PostMapping("/guests/{id}/delete")
+    @PostMapping("/admin/{id}/delete")
     public String deleteGuest(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         guestRepository.deleteById(id);
         redirectAttributes.addFlashAttribute("message", "Invitatul a fost șters.");
-        return "redirect:/admin/guests";
+        return "redirect:/admin";
     }
 }

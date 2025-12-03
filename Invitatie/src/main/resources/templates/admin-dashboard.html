@@ -97,7 +97,6 @@
 
   <div class="admin-header">
     <h1 class="h3 mb-0">Panou Admin</h1>
-    <a href="/logout" class="btn btn-outline-secondary btn-sm">Logout</a>
   </div>
 
   <!-- Mesaj flash (opțional) -->
@@ -164,7 +163,7 @@
 
             <!-- Acțiuni -->
             <td class="actions-cell" data-label="">
-              <form th:action="@{'/admin/guests/' + ${g.id} + '/delete'}"
+              <form th:action="@{'/admin/' + ${g.id} + '/delete'}"
                     method="post"
                     class="d-inline"
                     onsubmit="return confirm('Sigur vrei să ștergi acest invitat?');">

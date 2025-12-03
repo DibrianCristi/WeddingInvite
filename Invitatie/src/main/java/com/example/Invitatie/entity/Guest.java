@@ -12,16 +12,13 @@ public class Guest {
     private String firstName;
     private String lastName;
 
-    // partener (opțional)
     private String partnerFirstName;
     private String partnerLastName;
 
-    // nr. copii
     private Integer childrenCount;
 
-    private String attendanceStatus;
+    private String attendanceStatus = "SINGUR";
 
-    // melodie preferată
     @Column(length = 255)
     private String favoriteSong;
 

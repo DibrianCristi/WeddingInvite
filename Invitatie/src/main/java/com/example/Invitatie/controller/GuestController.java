@@ -15,7 +15,6 @@ public class GuestController {
         this.guestService = guestService;
     }
 
-    // Pagina principală cu invitația + formularul
     @GetMapping("/")
     public String showForm(Model model) {
         model.addAttribute("guest", new Guest());

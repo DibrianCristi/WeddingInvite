@@ -37,7 +37,7 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
         UserDetails admin = User.withUsername("admin")
-                .password(passwordEncoder.encode("parola123"))
+                .password(passwordEncoder.encode("Ursachi2811"))
                 .roles("ADMIN")
                 .build();
 
